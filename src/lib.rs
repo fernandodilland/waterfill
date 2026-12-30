@@ -15,7 +15,10 @@
 //! - [`Network`] is for several resources at the same time, such as the links of a network.
 //!
 //! This is called max-min fairness: nobody can get more without taking it from another one that
-//! has the same or less. It does not need the standard library, only `alloc`.
+//! has the same or less. With whole units, that is up to one unit. With weights, what counts is
+//! what each one has divided by its weight.
+//!
+//! It does not need the standard library, only `alloc`.
 //!
 //! # Method
 //!

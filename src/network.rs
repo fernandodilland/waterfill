@@ -70,8 +70,9 @@ impl Network {
 
     /// How much each flow gets, in the order in which they were added.
     ///
-    /// Nobody can get more without taking it from another one that has the same or less. The
-    /// links can be over their capacity only by the rounding of the last digits.
+    /// Nobody can get more without taking it from another one that has the same or less for each
+    /// unit of weight. The links can be over their capacity only by the rounding of the last
+    /// digits.
     ///
     /// # Errors
     ///

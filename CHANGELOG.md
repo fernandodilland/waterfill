@@ -12,7 +12,7 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- The README says that, with whole units, the allocation is max-min fair up to one unit.
+- The README and the documentation say that, with whole units, the allocation is max-min fair up to one unit.
 
 ## [1.0.0] - 2026-12-29
 
