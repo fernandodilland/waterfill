@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check that the tag matches the version of the crate
+        run: grep -qx "version = \"${VERSION#v}\"" Cargo.toml
+      - run: cargo package --locked
+      - name: Take the notes from the changelog
+        run: |
+          awk -v version="${VERSION#v}" '
+            /^## \[/ { found = index($0, "[" version "]") > 0; next }
+            /^\[/ { found = 0 }
+            found
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+      - run: gh release create "$VERSION" target/package/*.crate --verify-tag --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md"

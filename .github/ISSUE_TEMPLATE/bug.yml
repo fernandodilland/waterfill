@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Smallest code that shows it
+      description: Remove credentials and personal data.
+      render: rust
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the crate and of Rust
+      placeholder: 1.0.0, Rust 1.88
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
