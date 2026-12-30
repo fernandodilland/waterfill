@@ -6,6 +6,8 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-30
+
 ### Added
 
 - The paper with the proofs and the tests, in the README and in `CITATION.cff`.
@@ -24,5 +26,6 @@ First release.
 - `split_with` and `Want`, with weights and promises.
 - `Network`, for several resources at the same time.
 
-[Unreleased]: https://github.com/fernandodilland/waterfill/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/fernandodilland/waterfill/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/fernandodilland/waterfill/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/fernandodilland/waterfill/releases/tag/v1.0.0

@@ -1,6 +1,6 @@
 [package]
 name = "waterfill"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Divides a limited resource fairly: nobody gets more than what they want, and what is left goes to the others"
