@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/waterfill?style=social&logo=rust)](https://crates.io/crates/waterfill)
 [![docs.rs](https://img.shields.io/docsrs/waterfill?style=social&logo=docsdotrs)](https://docs.rs/waterfill)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/waterfill/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/waterfill/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807187-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807187)
 
 限られた資源を公平に分配します。誰も希望する量より多くは受け取らず、余った分はほかの人に回ります。
 
@@ -46,9 +47,16 @@ cargo add waterfill
 
 ほかのクレートにも標準ライブラリにも依存せず、必要なのは `alloc` だけです。
 
+## 論文
+
+単位を分割できないときに `split_with` がどのように丸めるか、それが何を最適化し、何を最適化しないかの証明は、[Fernando Dilland](https://orcid.org/0009-0009-4639-2082) のプレプリント ["Weighted Max-Min Fairness in Whole Units: Criteria, Rounding and Exact Computation"](https://doi.org/10.5281/zenodo.25807187)（2026 年、英語）にまとめてあります。
+
+論文またはこのクレートを引用するときは、[CITATION.cff](../CITATION.cff) を使ってください。
+
 ## 使う前に
 
 - ここでいう公平とは、max-min 公平のことです。取り分が自分と同じか少ない相手から奪わない限り、誰も取り分を増やせません。価格に基づく方法や、全体の損失を最小にする方法など、ほかの考え方もあります。
+- これは実数では厳密に成り立ち、整数では一単位までのずれがあります。重みが 1 と 2 で一単位だけを分けると、`split_with` の結果は 0 と 1 です。重みがある場合は、それぞれの取り分を重みで割った値で比べます。
 - 分配は一回限りです。希望量が変わった場合は、もう一度呼び出してください。スケジューラーのように、時間軸上で順序を決めることはしません。
 - 重みが異なる場合、容量が一単位増えると、ある相手から別の相手へ一単位が移ることがあります。
 - `Network` は小数を使うため、リンクが末尾の桁で容量を超えることがあります。

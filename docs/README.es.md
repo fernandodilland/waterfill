@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/waterfill?style=social&logo=rust)](https://crates.io/crates/waterfill)
 [![docs.rs](https://img.shields.io/docsrs/waterfill?style=social&logo=docsdotrs)](https://docs.rs/waterfill)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/waterfill/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/waterfill/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807187-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807187)
 
 Reparte un recurso limitado de forma justa: nadie recibe más de lo que quiere, y lo que sobra
 es para los demás.
@@ -53,10 +54,21 @@ primeros de la lista si es igual. Así el resultado es siempre el mismo, y siemp
 
 No depende de otras crates ni de la biblioteca estándar, solo de `alloc`.
 
+## Artículo
+
+Las demostraciones de cómo redondea `split_with` cuando las unidades no se pueden dividir, y de
+qué optimiza eso y qué no, están en un preprint de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Weighted Max-Min Fairness in Whole Units: Criteria, Rounding and Exact Computation"](https://doi.org/10.5281/zenodo.25807187), 2026 (en inglés).
+
+Para citar el artículo o esta librería, usa [CITATION.cff](../CITATION.cff).
+
 ## Antes de usarla
 
 - Justo quiere decir aquí max-min: nadie puede recibir más sin quitarle a otro que tiene lo mismo o
   menos. Hay otras formas, como por precio, o la que pierde menos en total.
+- Eso es exacto con números reales, y con enteros puede variar en una unidad: con pesos 1 y 2 y
+  una sola unidad, `split_with` da 0 y 1. Con pesos, cuenta lo que tiene cada quien dividido
+  entre su peso.
 - Reparte una vez. Si cambia lo que quieren, llámala otra vez. No ordena nada en el tiempo, como
   hace un planificador.
 - Con pesos distintos, una unidad más de capacidad puede mover una unidad de uno a otro.

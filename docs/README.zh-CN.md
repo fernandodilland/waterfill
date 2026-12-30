@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/waterfill?style=social&logo=rust)](https://crates.io/crates/waterfill)
 [![docs.rs](https://img.shields.io/docsrs/waterfill?style=social&logo=docsdotrs)](https://docs.rs/waterfill)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/waterfill/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/waterfill/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807187-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807187)
 
 公平地分配有限的资源：没有人得到超过自己想要的量，剩下的部分分给其他人。
 
@@ -46,9 +47,16 @@ cargo add waterfill
 
 它不依赖其他 crate，也不依赖标准库，只依赖 `alloc`。
 
+## 论文
+
+当单位不可分割时 `split_with` 如何取整，以及这样做优化了什么、没有优化什么，其证明见 [Fernando Dilland](https://orcid.org/0009-0009-4639-2082) 的预印本 ["Weighted Max-Min Fairness in Whole Units: Criteria, Rounding and Exact Computation"](https://doi.org/10.5281/zenodo.25807187)（2026 年，英文）。
+
+引用论文或这个 crate 时，请使用 [CITATION.cff](../CITATION.cff)。
+
 ## 使用之前
 
 - 这里的公平指最大最小公平（max-min）：任何人要多得，都只能从份额相同或更少的另一方那里拿。还有其他方式，例如按价格分配，或使总损失最小。
+- 对实数而言这是精确的，对整数则可能有一个单位的偏差：权重为 1 和 2、只有一个单位时，`split_with` 的结果是 0 和 1。有权重时，比较的是每一方所得除以其权重的值。
 - 它只做一次分配。如果各方的需求变了，请再次调用。它不会像调度器那样在时间上安排先后顺序。
 - 在权重不同时，总量增加一个单位，可能会使另一个单位从一方转到另一方。
 - `Network` 使用浮点数，因此某条链路的占用可能在末位数字上超出其容量。

@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/waterfill?style=social&logo=rust)](https://crates.io/crates/waterfill)
 [![docs.rs](https://img.shields.io/docsrs/waterfill?style=social&logo=docsdotrs)](https://docs.rs/waterfill)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/waterfill/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/waterfill/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807187-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807187)
 
 Répartit équitablement une ressource limitée : personne ne reçoit plus que ce qu'il demande, et
 ce qui reste va aux autres.
@@ -57,11 +58,23 @@ toujours juste.
 
 Il ne dépend ni d'autres crates ni de la bibliothèque standard, seulement de `alloc`.
 
+## Article
+
+Les démonstrations de la façon dont `split_with` arrondit quand les unités ne se divisent pas,
+de ce que cela optimise et de ce que cela n'optimise pas, se trouvent dans une prépublication
+de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082) : ["Weighted Max-Min Fairness in Whole Units: Criteria, Rounding and Exact Computation"](https://doi.org/10.5281/zenodo.25807187), 2026 (en anglais).
+
+Pour citer l'article ou ce crate, utilisez [CITATION.cff](../CITATION.cff).
+
 ## Avant de l'utiliser
 
 - Équitable signifie ici max-min : personne ne peut recevoir davantage sans le prendre à un autre
   qui a autant ou moins. Il existe d'autres approches, comme par les prix, ou celle qui minimise
   la perte totale.
+- C'est exact avec des nombres réels, et à une unité près avec des entiers : avec les poids 1
+  et 2 et une seule unité, `split_with` donne 0 et 1. Avec des poids, ce qui compte est ce que
+  chacun a, divisé par son poids.
 - Il répartit une seule fois. Si les demandes changent, appelez-le de nouveau. Il n'ordonne rien
   dans le temps, comme le fait un ordonnanceur.
 - Avec des poids différents, une unité de capacité en plus peut faire passer une unité de l'un à

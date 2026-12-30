@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/waterfill?style=social&logo=rust)](https://crates.io/crates/waterfill)
 [![docs.rs](https://img.shields.io/docsrs/waterfill?style=social&logo=docsdotrs)](https://docs.rs/waterfill)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/waterfill/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/waterfill/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807187-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807187)
 
 Divides a limited resource fairly: nobody gets more than what they want, and what is left goes to
 the others.
@@ -53,10 +54,21 @@ ones in the list if it is the same. So the result is always the same, and it alw
 
 It does not depend on other crates or on the standard library, only on `alloc`.
 
+## Paper
+
+The proofs of how `split_with` rounds when the units cannot be divided, and of what that
+optimises and what it does not, are in a preprint by
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Weighted Max-Min Fairness in Whole Units: Criteria, Rounding and Exact Computation"](https://doi.org/10.5281/zenodo.25807187), 2026.
+
+To cite the paper or this crate, use [CITATION.cff](CITATION.cff).
+
 ## Before you use it
 
 - Fair is max-min here: nobody can get more without taking it from another one that has the same
   or less. There are other ways, such as by price, or losing the least in total.
+- That is exact with real numbers, and up to one unit with whole ones: with weights 1 and 2 and
+  a single unit, `split_with` gives 0 and 1. With weights, what counts is what each one has
+  divided by its weight.
 - It divides once. If what they want changes, call it again. It does not put anything in order in
   time, as a scheduler does.
 - With different weights, one more unit of capacity can move a unit from one to another.

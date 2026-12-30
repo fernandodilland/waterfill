@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/waterfill?style=social&logo=rust)](https://crates.io/crates/waterfill)
 [![docs.rs](https://img.shields.io/docsrs/waterfill?style=social&logo=docsdotrs)](https://docs.rs/waterfill)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/waterfill/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/waterfill/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25807187-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25807187)
 
 Teilt eine begrenzte Ressource fair auf: Niemand bekommt mehr, als er will, und was übrig
 bleibt, geht an die anderen.
@@ -56,11 +57,22 @@ und die Summe geht immer auf.
 
 Es hängt weder von anderen Crates noch von der Standardbibliothek ab, nur von `alloc`.
 
+## Artikel
+
+Die Beweise dafür, wie `split_with` rundet, wenn sich die Einheiten nicht teilen lassen, was
+das optimiert und was nicht, stehen in einem Preprint von
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Weighted Max-Min Fairness in Whole Units: Criteria, Rounding and Exact Computation"](https://doi.org/10.5281/zenodo.25807187), 2026 (auf Englisch).
+
+Um den Artikel oder dieses Crate zu zitieren, verwende [CITATION.cff](../CITATION.cff).
+
 ## Bevor du es verwendest
 
 - Fair heißt hier max-min: Niemand kann mehr bekommen, ohne es jemandem wegzunehmen, der gleich
   viel oder weniger hat. Es gibt andere Wege, etwa über den Preis oder mit dem insgesamt
   geringsten Verlust.
+- Das gilt genau für reelle Zahlen und bis auf eine Einheit für ganze: Mit den Gewichten 1 und
+  2 und einer einzigen Einheit ergibt `split_with` 0 und 1. Mit Gewichten zählt, was jeder hat,
+  geteilt durch sein Gewicht.
 - Es teilt einmal auf. Wenn sich die Wünsche ändern, ruf es erneut auf. Es bringt nichts in
   eine zeitliche Reihenfolge, wie es ein Scheduler tut.
 - Bei unterschiedlichen Gewichten kann eine zusätzliche Einheit Kapazität eine Einheit von
